@@ -165,6 +165,9 @@
     margin-bottom: 3rem; font-style: italic; color: var(--cream-dim); font-size: 1rem;
   }
   .chapter-epigraph cite { display: block; font-style: normal; font-size: 0.78rem; color: var(--gold-dim); margin-top: 0.4rem; }
+  .chapter-audio { margin: 1.5rem 0 2rem; text-align: center; }
+  .chapter-audio p { color: var(--gold); font-size: 0.95rem; margin-bottom: 0.6rem; }
+  .chapter-audio audio { width: 100%; max-width: 520px; }
   .chapter-body { font-size: 1.08rem; line-height: 2.1; color: var(--text); }
   .chapter-body p { margin-bottom: 1.3rem; }
   .chapter-body h3 { font-size: 1.25rem; color: var(--gold); margin: 2.5rem 0 1rem; font-weight: 700; }
@@ -296,6 +299,10 @@
     <div class="section">
       <p class="section-label">הקדמה</p>
       <h2 class="section-heading">המסע מתחיל בשאלה שלא עוזבת</h2>
+      <div class="chapter-audio">
+        <p>🎧 האזנה להקדמה</p>
+        <audio controls preload="none" src="audio/introduction.mp3"></audio>
+      </div>
       <p class="prose">יש תקופות שבהן השאלות כבר לא עוזבות אותך. אתה מתחיל לראות את הדפוסים חוזרים על עצמם – במערכות יחסים, בתחושות, במחשבות. אתה שומע את אותן מילים, מחייך את אותו חיוך, אבל בפנים, משהו עמוק בך מבקש יותר.</p>
       <p class="prose">שם מתחיל המסע.</p>
       <p class="prose">הספר שבידך נולד מתוך אותו מקום. מקום של חיפוש, של צורך אמיתי לשבור את המעגל, של רצון להבין איך באמת העולם עובד – לא רק מבחוץ, אלא מבפנים.</p>
@@ -985,6 +992,7 @@ function openChapter(idx) {
         ${ch.epigraph}
         ${ch.cite ? `<cite>${ch.cite}</cite>` : ''}
       </blockquote>
+      ${idx < 7 ? `<div class="chapter-audio"><p>🎧 האזנה לפרק</p><audio controls preload="none" src="audio/chapter${idx + 1}.mp3"></audio></div>` : ''}
       <div class="chapter-body">${ch.body}</div>
 
       <div class="chapter-nav">
