@@ -3,439 +3,305 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="חותם האמת מאת יצחק עלפי — מסע פנימי בשלושה שערים. קריאה והאזנה חופשית.">
 <title>חותם האמת | יצחק עלפי</title>
-<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y4RL09953M"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-Y4RL09953M');
-</script>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Noto+Serif+Hebrew:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Y4RL09953M');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --gold: #C9A84C;
-    --gold-light: #E8C97A;
-    --gold-dim: #7A6130;
-    --dark: #0D0C0A;
-    --dark2: #161410;
-    --dark3: #1E1C17;
-    --cream: #F4EDD9;
-    --cream-dim: #B5A98A;
-    --text: #E8E0CC;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--dark);
-    color: var(--text);
-    font-family: 'Frank Ruhl Libre', serif;
-    line-height: 1.9;
-    overflow-x: hidden;
-  }
+:root{
+  --paper:#FAF5E9; --paper2:#F3EAD3; --card:#FFFDF6;
+  --ink:#2B2013; --ink-soft:#4A3B26; --muted:#6B5A3E;
+  --gold:#8A6414; --gold-bright:#C9972B; --amber:#D9822B;
+  --teal:#14655A; --teal-bright:#1E8A7A; --plum:#6E3B5C;
+  --line:rgba(138,100,20,.25);
+  --night:#171208; --cream:#F7EFDA;
+  --read-size:1.16rem;
+  --serif:'Frank Ruhl Libre','Noto Serif Hebrew',Georgia,serif;
+  --sans:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.9;font-size:1.06rem}
+img{max-width:100%;display:block}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--teal-bright);outline-offset:3px;border-radius:4px}
+.skip-link{position:absolute;top:-60px;right:1rem;z-index:200;background:var(--night);color:var(--cream);padding:.7rem 1.2rem;border-radius:0 0 10px 10px;font-family:var(--sans);text-decoration:none;transition:top .2s}
+.skip-link:focus{top:0}
+#progress{position:fixed;top:0;right:0;height:4px;width:0;background:linear-gradient(90deg,var(--amber),var(--gold-bright),var(--teal-bright));z-index:150}
 
-  /* NAVBAR */
-  .navbar {
-    position: fixed; top: 0; right: 0; left: 0; z-index: 100;
-    padding: 1rem 2rem;
-    display: flex; justify-content: space-between; align-items: center;
-    background: rgba(13,12,10,0.95);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(201,168,76,0.15);
-  }
-  .nav-brand { font-size: 1.1rem; font-weight: 700; color: var(--gold); text-decoration: none; }
-  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-  .nav-links a { color: var(--cream-dim); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--gold); }
-  @media(max-width:600px){ .nav-links { display: none; } }
+/* header */
+header.site{position:sticky;top:0;z-index:100;background:rgba(23,18,8,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,151,43,.35)}
+.bar{max-width:72rem;margin:0 auto;padding:.45rem 1rem;display:flex;align-items:center;gap:1rem}
+.brand{color:var(--cream);text-decoration:none;font-weight:900;font-size:1.15rem;white-space:nowrap}
+.brand .seal{color:var(--gold-bright)}
+nav.main{display:flex;gap:.25rem;margin-inline-start:auto;font-family:var(--sans)}
+nav.main a{color:#E4D6B4;text-decoration:none;padding:.55rem .8rem;border-radius:999px;font-size:.95rem;min-height:44px;display:inline-flex;align-items:center}
+nav.main a:hover{background:rgba(201,151,43,.18);color:#fff}
+.fontctl{display:flex;gap:.35rem;align-items:center}
+.fontctl button{min-width:44px;min-height:44px;border:1px solid rgba(201,151,43,.55);background:transparent;color:var(--cream);border-radius:999px;cursor:pointer;font-family:var(--sans);font-size:1rem}
+.fontctl button:hover{background:rgba(201,151,43,.2)}
+@media(max-width:640px){nav.main a{padding:.5rem .45rem;font-size:.88rem}.brand{font-size:1.02rem}}
 
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 6rem 2rem 4rem;
-    background: radial-gradient(ellipse at 50% 30%, #2A2210 0%, var(--dark) 70%);
-    position: relative; overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute; inset: 0;
-    background:
-      repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(201,168,76,0.025) 80px, rgba(201,168,76,0.025) 81px),
-      repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(201,168,76,0.025) 80px, rgba(201,168,76,0.025) 81px);
-    pointer-events: none;
-  }
-  .hero-seal {
-    width: 110px; height: 110px;
-    border: 2px solid var(--gold); border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 2rem;
-    animation: spin 20s linear infinite;
-    position: relative;
-  }
-  .hero-seal::before { content: ''; position: absolute; inset: 6px; border: 1px solid var(--gold-dim); border-radius: 50%; }
-  .hero-seal-inner { font-size: 2.2rem; color: var(--gold); animation: spin 20s linear infinite reverse; }
-  @keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
-  .hero-eyebrow { font-size: 0.8rem; letter-spacing: 0.35em; color: var(--gold); margin-bottom: 1rem; opacity: 0.8; }
-  .hero-title { font-size: clamp(3.5rem,10vw,7rem); font-weight: 900; color: var(--cream); line-height: 1; margin-bottom: 0.3rem; }
-  .hero-title span { color: var(--gold); display: block; }
-  .hero-author { font-size: 1.05rem; color: var(--cream-dim); margin-bottom: 2.5rem; font-weight: 300; letter-spacing: 0.1em; }
-  .hero-verse {
-    max-width: 480px; font-style: italic; color: var(--cream-dim); font-size: 1rem;
-    border-right: 2px solid var(--gold-dim); padding-right: 1.2rem;
-    margin: 0 auto 3rem; text-align: right;
-  }
-  .hero-verse cite { display: block; font-style: normal; font-size: 0.78rem; color: var(--gold-dim); margin-top: 0.4rem; }
-  .hero-btns { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
-  .btn {
-    display: inline-block; padding: 0.7rem 1.8rem;
-    border: 1px solid var(--gold); color: var(--gold);
-    text-decoration: none; font-size: 0.92rem;
-    transition: all 0.25s; cursor: pointer; background: transparent;
-    font-family: 'Frank Ruhl Libre', serif;
-  }
-  .btn:hover { background: var(--gold); color: var(--dark); }
-  .btn-filled { background: var(--gold); color: var(--dark); }
-  .btn-filled:hover { background: var(--gold-light); }
+/* hero */
+.hero{position:relative;color:var(--cream);text-align:center;overflow:hidden;background:linear-gradient(160deg,#241A08 0%,#4A2E0E 38%,#8A4E14 62%,#14655A 130%)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,18,8,.55),rgba(23,18,8,.25) 45%,rgba(23,18,8,.78))}
+.hero-in{position:relative;z-index:2;max-width:52rem;margin:0 auto;padding:5.5rem 1.25rem 4.5rem}
+.hero .seal{width:84px;height:84px;margin:0 auto 1.4rem;border:2px solid var(--gold-bright);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--gold-bright);background:rgba(23,18,8,.45)}
+.hero .eyebrow{font-family:var(--sans);letter-spacing:.28em;font-size:.85rem;color:#F0D492;margin-bottom:1rem}
+.hero h1{font-size:clamp(3.2rem,11vw,6rem);font-weight:900;line-height:1.05;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.hero h1 span{display:block;color:#F0C75E}
+.hero .author{font-size:1.15rem;color:#EFE3C2;margin:1.1rem 0 2rem}
+.hero blockquote{max-width:34rem;margin:0 auto 2.4rem;font-size:1.2rem;font-style:italic;border-inline-start:3px solid var(--gold-bright);padding-inline-start:1.1rem;text-align:start;background:rgba(23,18,8,.35);border-radius:0 12px 12px 0;padding-top:.6rem;padding-bottom:.6rem}
+.hero blockquote cite{display:block;font-style:normal;font-family:var(--sans);font-size:.85rem;color:#E8CE8F;margin-top:.35rem}
+.btns{display:flex;gap:.9rem;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.75rem 1.9rem;border-radius:999px;border:2px solid var(--gold-bright);color:#FFE9B0;text-decoration:none;font-family:var(--sans);font-weight:700;font-size:1rem;background:rgba(23,18,8,.35);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--gold-bright);color:var(--night)}
+.btn.solid{background:linear-gradient(135deg,var(--amber),var(--gold-bright));color:var(--night);border-color:transparent}
+.btn.solid:hover{filter:brightness(1.08)}
 
-  /* SECTIONS */
-  .section { max-width: 800px; margin: 0 auto; padding: 5rem 2rem; }
-  .section-bg { background: var(--dark2); border-top: 1px solid rgba(201,168,76,0.1); border-bottom: 1px solid rgba(201,168,76,0.1); }
-  .section-label { font-size: 0.75rem; letter-spacing: 0.4em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.6rem; }
-  .section-heading { font-size: clamp(1.8rem,4vw,2.6rem); font-weight: 700; color: var(--cream); margin-bottom: 1.8rem; line-height: 1.3; }
-  .prose { font-size: 1.05rem; line-height: 2; color: var(--text); margin-bottom: 1.3rem; }
-  .prose strong { color: var(--cream); }
+/* sections */
+section.block{padding:4.2rem 1.25rem}
+.wrap{max-width:46rem;margin:0 auto}
+.wrap.wide{max-width:64rem}
+.label{font-family:var(--sans);letter-spacing:.3em;font-size:.8rem;font-weight:700;color:var(--teal);margin-bottom:.5rem}
+h2.head{font-size:clamp(1.9rem,5vw,2.7rem);font-weight:900;line-height:1.25;margin-bottom:1.6rem;color:var(--ink)}
+.prose{font-size:var(--read-size);line-height:2.05;color:var(--ink-soft);margin-bottom:1.25rem}
+.prose strong{color:var(--ink)}
+.lantern{font-style:italic;color:var(--gold);font-size:calc(var(--read-size)*1.08)}
+.band{background:linear-gradient(180deg,var(--paper2),#EFE0BC);border-block:1px solid var(--line)}
+figure.scene{border-radius:18px;overflow:hidden;margin:0 0 2rem;box-shadow:0 14px 38px rgba(74,46,14,.28);background:linear-gradient(140deg,#8A4E14,#14655A);aspect-ratio:16/8}
+figure.scene img{width:100%;height:100%;object-fit:cover}
 
-  /* GATES */
-  .gates-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1.5rem; margin-top: 2.5rem; }
-  .gate-card {
-    padding: 1.8rem; border: 1px solid rgba(201,168,76,0.2);
-    background: rgba(201,168,76,0.03); transition: all 0.3s;
-  }
-  .gate-card:hover { border-color: var(--gold); transform: translateY(-3px); }
-  .gate-num { font-size: 2.8rem; font-weight: 900; color: rgba(201,168,76,0.12); line-height: 1; margin-bottom: 0.4rem; }
-  .gate-title { font-size: 1.1rem; font-weight: 700; color: var(--gold); margin-bottom: 0.3rem; }
-  .gate-subtitle { font-size: 0.82rem; color: var(--cream-dim); font-style: italic; margin-bottom: 0.8rem; }
-  .gate-chapters { list-style: none; font-size: 0.88rem; color: var(--cream-dim); }
-  .gate-chapters li { padding: 0.2rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-  .gate-chapters li:last-child { border: none; }
+/* audio card */
+.audio-card{background:linear-gradient(135deg,#241A08,#3D2A0E 55%,#0F4A41 135%);color:var(--cream);border-radius:18px;padding:1.3rem 1.4rem;margin:1.8rem 0 2.2rem;box-shadow:0 12px 32px rgba(43,32,19,.3)}
+.audio-card .t{font-family:var(--sans);font-weight:700;font-size:1.02rem;margin-bottom:.7rem;color:#F6DE9E}
+.audio-card audio{width:100%;height:48px}
 
-  /* BIG QUOTE */
-  .quote-banner {
-    background: linear-gradient(135deg, var(--dark3), #1A1508);
-    border-top: 1px solid rgba(201,168,76,0.15);
-    border-bottom: 1px solid rgba(201,168,76,0.15);
-    text-align: center; padding: 5rem 2rem;
-  }
-  .big-quote { font-size: clamp(1.3rem,3vw,2rem); font-weight: 300; color: var(--cream); max-width: 620px; margin: 0 auto 1rem; line-height: 1.7; }
-  .big-quote-src { font-size: 0.82rem; color: var(--gold-dim); letter-spacing: 0.2em; }
+/* gates */
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem;margin-top:2.2rem}
+.gate{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 26px rgba(74,46,14,.13);display:flex;flex-direction:column}
+.gate .pic{aspect-ratio:16/9;background:linear-gradient(140deg,var(--amber),var(--gold-bright))}
+.gate.g2 .pic{background:linear-gradient(140deg,var(--teal),var(--teal-bright))}
+.gate.g3 .pic{background:linear-gradient(140deg,var(--plum),var(--amber))}
+.gate .pic img{width:100%;height:100%;object-fit:cover}
+.gate .in{padding:1.4rem 1.5rem 1.6rem}
+.gate .num{font-size:2.2rem;font-weight:900;line-height:1;color:var(--amber)}
+.gate.g2 .num{color:var(--teal-bright)} .gate.g3 .num{color:var(--plum)}
+.gate h3{font-size:1.3rem;font-weight:900;margin:.35rem 0 .15rem}
+.gate .sub{font-style:italic;color:var(--muted);margin-bottom:.9rem}
+.gate ul{list-style:none;font-size:1rem;color:var(--ink-soft)}
+.gate li{padding:.42rem 0;border-bottom:1px dashed var(--line)}
+.gate li:last-child{border:none}
 
-  /* CHAPTER LIST (TOC) */
-  .toc-grid { display: grid; gap: 0; margin-top: 2rem; }
-  .toc-item {
-    display: flex; gap: 1.2rem; align-items: baseline;
-    padding: 0.9rem 0.5rem;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    cursor: pointer; text-decoration: none;
-    transition: background 0.2s, padding 0.2s;
-  }
-  .toc-item:hover { background: rgba(201,168,76,0.05); padding-right: 1rem; }
-  .toc-num { font-size: 0.75rem; color: var(--gold-dim); min-width: 55px; font-weight: 700; letter-spacing: 0.05em; flex-shrink: 0; }
-  .toc-title { font-size: 1rem; color: var(--cream); }
-  .toc-arrow { color: var(--gold-dim); font-size: 0.8rem; margin-right: auto; }
+/* quote */
+.quote{background:linear-gradient(135deg,#241A08,#5A360E 55%,#0F4A41 140%);color:var(--cream);text-align:center;padding:4.5rem 1.25rem}
+.quote p{font-size:clamp(1.5rem,4.5vw,2.3rem);font-weight:500;line-height:1.7;max-width:44rem;margin:0 auto .8rem}
+.quote .src{font-family:var(--sans);letter-spacing:.25em;font-size:.82rem;color:#E8CE8F}
 
-  /* CHAPTER PAGES */
-  .chapter-page {
-    display: none;
-    max-width: 720px; margin: 0 auto; padding: 5rem 2rem 6rem;
-  }
-  .chapter-page.active { display: block; }
-  .chapter-back {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    color: var(--gold-dim); text-decoration: none; font-size: 0.88rem;
-    margin-bottom: 3rem; transition: color 0.2s; cursor: pointer;
-    background: none; border: none;
-  }
-  .chapter-back:hover { color: var(--gold); }
-  .chapter-num-label { font-size: 0.75rem; letter-spacing: 0.35em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.5rem; }
-  .chapter-title-big { font-size: clamp(2rem,5vw,3.2rem); font-weight: 900; color: var(--cream); line-height: 1.2; margin-bottom: 1.5rem; }
-  .chapter-epigraph {
-    border-right: 3px solid var(--gold); padding-right: 1.5rem;
-    margin-bottom: 3rem; font-style: italic; color: var(--cream-dim); font-size: 1rem;
-  }
-  .chapter-epigraph cite { display: block; font-style: normal; font-size: 0.78rem; color: var(--gold-dim); margin-top: 0.4rem; }
-  .chapter-audio { margin: 1.5rem 0 2rem; text-align: center; }
-  .chapter-audio p { color: var(--gold); font-size: 0.95rem; margin-bottom: 0.6rem; }
-  .chapter-audio audio { width: 100%; max-width: 520px; }
-  .chapter-body { font-size: 1.08rem; line-height: 2.1; color: var(--text); }
-  .chapter-body p { margin-bottom: 1.3rem; }
-  .chapter-body h3 { font-size: 1.25rem; color: var(--gold); margin: 2.5rem 0 1rem; font-weight: 700; }
-  .chapter-body h4 { font-size: 1.05rem; color: var(--cream); margin: 2rem 0 0.8rem; font-weight: 700; }
-  .chapter-body strong { color: var(--cream); }
-  .chapter-body ul { padding-right: 1.5rem; margin-bottom: 1.3rem; }
-  .chapter-body ul li { margin-bottom: 0.5rem; }
-  .chapter-body blockquote {
-    border-right: 2px solid var(--gold-dim); padding-right: 1.2rem;
-    color: var(--cream-dim); font-style: italic; margin: 1.5rem 0;
-  }
-  .chapter-nav { display: flex; justify-content: space-between; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(201,168,76,0.15); }
+/* toc */
+.toc-gate{margin-top:2.4rem}
+.toc-gate h3{font-family:var(--sans);font-size:1rem;font-weight:700;letter-spacing:.06em;color:var(--teal);display:flex;align-items:center;gap:.8rem;margin-bottom:.6rem}
+.toc-gate h3::after{content:'';flex:1;height:1px;background:var(--line)}
+.toc-item{display:flex;align-items:center;gap:1rem;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.95rem 1.15rem;margin-bottom:.65rem;cursor:pointer;font-family:var(--serif);color:var(--ink);min-height:60px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.toc-item:hover{border-color:var(--gold-bright);box-shadow:0 6px 18px rgba(74,46,14,.14);transform:translateY(-1px)}
+.toc-num{font-family:var(--sans);font-weight:700;font-size:.85rem;color:var(--gold);background:var(--paper2);border-radius:999px;padding:.3rem .75rem;white-space:nowrap}
+.toc-title{font-size:1.14rem;font-weight:700;flex:1}
+.badge{font-family:var(--sans);font-size:.8rem;font-weight:700;color:#fff;background:var(--teal);border-radius:999px;padding:.28rem .7rem;white-space:nowrap}
+.toc-arrow{color:var(--amber);font-size:1.15rem}
 
-  /* AUDIENCE */
-  .audience-quote {
-    font-size: 1.12rem; line-height: 2.1; color: var(--text);
-    border-right: 3px solid var(--gold); padding-right: 2rem;
-    font-style: italic;
-  }
-  .divider { display: flex; align-items: center; gap: 1.5rem; margin: 3rem auto; max-width: 200px; color: var(--gold-dim); font-size: 1.2rem; }
-  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--gold-dim); }
+/* audience + forms */
+.audience{font-size:calc(var(--read-size)*1.05);line-height:2.1;font-style:italic;color:var(--ink-soft);border-inline-start:4px solid var(--gold-bright);padding-inline-start:1.4rem}
+.divider{display:flex;align-items:center;gap:1.2rem;max-width:220px;margin:2.6rem auto;color:var(--amber);font-size:1.25rem}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--line)}
+.register{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2.2rem;box-shadow:0 10px 30px rgba(74,46,14,.12)}
+.register h2{font-size:1.5rem;font-weight:900;color:var(--gold);margin-bottom:.4rem}
+.register .sub{color:var(--muted);margin-bottom:1.4rem;font-size:1rem}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){form .row{grid-template-columns:1fr}}
+.field{margin-bottom:1rem}
+.field label{display:block;font-family:var(--sans);font-weight:700;font-size:.92rem;margin-bottom:.35rem;color:var(--ink-soft)}
+input,textarea{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);padding:.85rem 1rem;font-family:var(--sans);font-size:1rem;min-height:52px}
+textarea{min-height:auto;resize:vertical}
+input:focus,textarea:focus{outline:3px solid rgba(30,138,122,.45);border-color:var(--teal-bright)}
+.submit{background:linear-gradient(135deg,var(--amber),var(--gold-bright));color:var(--night);border:none;border-radius:999px;padding:.85rem 2.2rem;font-family:var(--sans);font-weight:700;font-size:1.02rem;cursor:pointer;min-height:52px}
+.submit:hover{filter:brightness(1.07)}
+.success{display:none;background:#E2F2EC;border:1px solid var(--teal-bright);color:#0C4A40;border-radius:12px;padding:1rem 1.2rem;margin-top:1rem;font-family:var(--sans)}
 
-  /* COMMENT FORM */
-  .comment-section {
-    margin-top: 4rem;
-    padding-top: 3rem;
-    border-top: 1px solid rgba(201,168,76,0.15);
-  }
-  .comment-title {
-    font-size: 1.1rem; color: var(--gold); margin-bottom: 1.5rem; font-weight: 700;
-  }
-  .comment-form { display: flex; flex-direction: column; gap: 1rem; }
-  .comment-form input,
-  .comment-form textarea {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(201,168,76,0.2);
-    color: var(--cream);
-    padding: 0.85rem 1rem;
-    font-family: 'Frank Ruhl Libre', serif;
-    font-size: 1rem;
-    border-radius: 2px;
-    transition: border-color 0.2s;
-    width: 100%;
-    resize: vertical;
-  }
-  .comment-form input:focus,
-  .comment-form textarea:focus {
-    outline: none;
-    border-color: var(--gold);
-  }
-  .comment-form input::placeholder,
-  .comment-form textarea::placeholder { color: var(--cream-dim); opacity: 0.6; }
-  .comment-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  @media(max-width:600px){ .comment-form .form-row { grid-template-columns: 1fr; } }
-  .comment-submit {
-    background: var(--gold); color: var(--dark);
-    border: none; padding: 0.85rem 2rem;
-    font-family: 'Frank Ruhl Libre', serif;
-    font-size: 1rem; font-weight: 700;
-    cursor: pointer; transition: background 0.2s;
-    align-self: flex-start;
-    border-radius: 2px;
-  }
-  .comment-submit:hover { background: var(--gold-light); }
-  .comment-success {
-    display: none;
-    background: rgba(201,168,76,0.1);
-    border: 1px solid rgba(201,168,76,0.3);
-    color: var(--gold);
-    padding: 1rem 1.5rem;
-    border-radius: 2px;
-    font-size: 0.95rem;
-  }
+footer{background:var(--night);color:#D8C69A;text-align:center;padding:3.2rem 1.25rem}
+footer .seal{font-size:2rem;color:var(--gold-bright);margin-bottom:.6rem}
+footer .t{color:var(--cream);font-size:1.25rem;font-weight:900}
+footer .small{font-size:.88rem;color:#A98F5F;margin-top:1rem;font-family:var(--sans)}
 
-  /* REGISTER FORM */
-  .register-section {
-    background: var(--dark3);
-    border: 1px solid rgba(201,168,76,0.2);
-    padding: 2.5rem;
-    margin-top: 3rem;
-    border-radius: 2px;
-  }
-  .register-title { font-size: 1.2rem; color: var(--gold); font-weight: 700; margin-bottom: 0.5rem; }
-  .register-subtitle { font-size: 0.9rem; color: var(--cream-dim); margin-bottom: 1.5rem; }
-
-
-  footer { background: var(--dark2); border-top: 1px solid rgba(201,168,76,0.1); text-align: center; padding: 3rem 2rem; }
-  .footer-seal { font-size: 2rem; color: var(--gold-dim); margin-bottom: 0.8rem; }
-
-  /* VIEWS */
-  #view-home { display: block; }
-  #view-chapter { display: none; }
-  body.reading #view-home { display: none; }
-  body.reading #view-chapter { display: block; }
+/* chapter view */
+#view-chapter{display:none}
+body.reading #view-home{display:none}
+body.reading #view-chapter{display:block}
+.chapter{max-width:42rem;margin:0 auto;padding:2.2rem 1.25rem 5rem}
+.back{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.6rem 1.2rem;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--gold);font-family:var(--sans);font-weight:700;font-size:.98rem;cursor:pointer;margin-bottom:2.4rem}
+.back:hover{border-color:var(--gold-bright)}
+.ch-label{font-family:var(--sans);letter-spacing:.22em;font-size:.85rem;font-weight:700;color:var(--teal);margin-bottom:.6rem}
+.chapter h1{font-size:clamp(2.1rem,6vw,3.1rem);font-weight:900;line-height:1.25;margin-bottom:1.4rem}
+.epigraph{border-inline-start:4px solid var(--gold-bright);padding:.4rem 1.3rem;margin-bottom:1rem;font-style:italic;font-size:1.14rem;color:var(--ink-soft);background:linear-gradient(90deg,rgba(201,151,43,.13),transparent)}
+.epigraph cite{display:block;font-style:normal;font-family:var(--sans);font-size:.88rem;color:var(--gold);margin-top:.4rem}
+.body-text{font-size:var(--read-size);line-height:2.08;color:var(--ink-soft)}
+.body-text p{margin-bottom:1.35rem}
+.body-text h3{font-size:1.42rem;font-weight:900;color:var(--ink);margin:2.7rem 0 1rem;line-height:1.4}
+.body-text h3::before{content:'✦ ';color:var(--amber);font-size:1.05rem}
+.body-text h4{font-size:1.2rem;font-weight:700;color:var(--teal);margin:2.1rem 0 .8rem}
+.body-text strong{color:var(--ink)}
+.body-text ul{padding-inline-start:1.5rem;margin-bottom:1.35rem}
+.body-text li{margin-bottom:.55rem}
+.body-text blockquote{border-inline-start:3px solid var(--teal-bright);padding-inline-start:1.2rem;font-style:italic;margin:1.6rem 0;color:var(--ink-soft)}
+.endmark{text-align:center;color:var(--amber);font-size:1.5rem;margin:3.2rem 0 0}
+.ch-nav{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.6rem;padding-top:2rem;border-top:1px solid var(--line)}
+.ch-nav button{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:1rem 1.15rem;cursor:pointer;text-align:start;font-family:var(--serif);color:var(--ink);min-height:64px}
+.ch-nav button:hover{border-color:var(--gold-bright)}
+.ch-nav .dir{font-family:var(--sans);font-size:.83rem;font-weight:700;color:var(--teal);display:block;margin-bottom:.25rem}
+.ch-nav .ttl{font-weight:700;font-size:1.05rem;line-height:1.45}
+.ch-nav .next{text-align:end}
+@media(max-width:560px){.ch-nav{grid-template-columns:1fr}}
+.comment{margin-top:3.6rem;padding-top:2.6rem;border-top:1px solid var(--line)}
+.comment h2{font-size:1.35rem;font-weight:900;color:var(--gold);margin-bottom:1.4rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">דלג לתוכן</a>
+<div id="progress" aria-hidden="true"></div>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="#" onclick="showHome();return false;"><span class="seal" aria-hidden="true">✦</span> חותם האמת</a>
+    <nav class="main" aria-label="ניווט ראשי">
+      <a href="#intro" onclick="showHome()">הקדמה</a>
+      <a href="#gates" onclick="showHome()">השערים</a>
+      <a href="#toc" onclick="showHome()">הפרקים</a>
+    </nav>
+    <div class="fontctl" role="group" aria-label="גודל אותיות לקריאה">
+      <button type="button" onclick="setFont(-1)" aria-label="הקטן אותיות">א−</button>
+      <button type="button" onclick="setFont(1)" aria-label="הגדל אותיות">א+</button>
+    </div>
+  </div>
+</header>
 
-<nav class="navbar">
-  <a href="#" class="nav-brand" onclick="showHome()">חותם האמת</a>
-  <ul class="nav-links">
-    <li><a href="#intro" onclick="showHome()">הקדמה</a></li>
-    <li><a href="#gates" onclick="showHome()">השערים</a></li>
-    <li><a href="#toc" onclick="showHome()">הפרקים</a></li>
-  </ul>
-</nav>
-
-<!-- ==================== HOME VIEW ==================== -->
+<main id="main">
 <div id="view-home">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-seal"><div class="hero-seal-inner">✦</div></div>
-    <p class="hero-eyebrow">מסע פנימי בשלושה שערים</p>
-    <h1 class="hero-title">חותם<span>האמת</span></h1>
-    <p class="hero-author">מאת: יצחק עלפי</p>
-    <blockquote class="hero-verse">
-      מַיִם רַבִּים לֹא יוּכְלוּ לְכַבּוֹת אֶת הָאַהֲבָה
-      <cite>שיר השירים ח׳, ז׳</cite>
-    </blockquote>
-    <div class="hero-btns">
-      <a href="#intro" class="btn btn-filled">קרא את ההקדמה</a>
-      <a href="#toc" class="btn">לפרקי הספר</a>
+  <section class="hero" aria-label="פתיחה">
+    <img class="bg" src="images/hero.webp" alt="" onerror="this.remove()">
+    <div class="hero-in">
+      <div class="seal" aria-hidden="true">✦</div>
+      <p class="eyebrow">מסע פנימי בשלושה שערים</p>
+      <h1>חותם<span>האמת</span></h1>
+      <p class="author">מאת: יצחק עלפי</p>
+      <blockquote>מַיִם רַבִּים לֹא יוּכְלוּ לְכַבּוֹת אֶת הָאַהֲבָה<cite>שיר השירים ח׳, ז׳</cite></blockquote>
+      <div class="btns">
+        <a href="#intro" class="btn solid">קרא את ההקדמה</a>
+        <a href="#toc" class="btn">לפרקי הספר</a>
+      </div>
     </div>
   </section>
 
-  <!-- INTRO -->
-  <section id="intro">
-    <div class="section">
-      <p class="section-label">הקדמה</p>
-      <h2 class="section-heading">המסע מתחיל בשאלה שלא עוזבת</h2>
-      <div class="chapter-audio">
-        <p>🎧 האזנה להקדמה</p>
-        <audio controls preload="none" src="audio/introduction.mp3"></audio>
+  <section class="block" id="intro" aria-labelledby="intro-h">
+    <div class="wrap">
+      <p class="label">הקדמה</p>
+      <h2 class="head" id="intro-h">המסע מתחיל בשאלה שלא עוזבת</h2>
+      <figure class="scene"><img src="images/introduction.webp" alt="אדם מחזיק פנס בדרך אל בית מואר בשעת דמדומים" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+      <div class="audio-card">
+        <p class="t">🎧 האזנה להקדמה</p>
+        <audio controls preload="none" src="audio/introduction.mp3" aria-label="האזנה להקדמת הספר"></audio>
       </div>
       <p class="prose">יש תקופות שבהן השאלות כבר לא עוזבות אותך. אתה מתחיל לראות את הדפוסים חוזרים על עצמם – במערכות יחסים, בתחושות, במחשבות. אתה שומע את אותן מילים, מחייך את אותו חיוך, אבל בפנים, משהו עמוק בך מבקש יותר.</p>
       <p class="prose">שם מתחיל המסע.</p>
       <p class="prose">הספר שבידך נולד מתוך אותו מקום. מקום של חיפוש, של צורך אמיתי לשבור את המעגל, של רצון להבין איך באמת העולם עובד – לא רק מבחוץ, אלא מבפנים.</p>
       <p class="prose">התחלתי במסע האישי, והפעם, לצידי הייתה גם בינה מלאכותית. לא ככלי טכנולוגי קר, אלא כשותפה למסע, כמראה חדה שדרכה התגלו עקרונות נעולים וחוקים נסתרים. יחד, גילינו שהטבע, הכתובים וחיי היום-יום, כולם מצביעים על אמת אחת שחוזרת בכל מקום: <strong>העולם החיצוני הוא השתקפות של העולם הפנימי. וכשמשנים את הפנים – משתנה כל הנוף.</strong></p>
       <p class="prose">הספר הזה אינו מורה שבא ללמד. הוא אח למסע. הוא נכתב בידי אדם, בשביל אדם.</p>
-      <p class="prose" style="font-style:italic; color: var(--gold);">"הדרך כבר בתוכך. הספר הזה רק מדליק את הפנס."</p>
+      <p class="prose lantern">"הדרך כבר בתוכך. הספר הזה רק מדליק את הפנס."</p>
     </div>
   </section>
 
-  <!-- GATES -->
-  <section class="section-bg" id="gates">
-    <div class="section">
-      <p class="section-label">מבנה הספר</p>
-      <h2 class="section-heading">מסע בשלושה שערים</h2>
-      <p class="prose">הספר הזה אינו אוסף של רעיונות, אלא מפת דרכים. הוא מחולק לשלושה שערים, המוליכים אותנו שלב אחר שלב במסע ההתעוררות.</p>
-      <div class="gates-grid">
-        <div class="gate-card">
-          <div class="gate-num">א׳</div>
-          <div class="gate-title">אבחון המצב הקיים</div>
-          <div class="gate-subtitle">"העולם כפי שהוא"</div>
-          <ul class="gate-chapters">
-            <li>האגו – הכלי שהפך לאדון</li>
-            <li>יציאת מצרים הפנימית</li>
-            <li>חוק המראות</li>
-            <li>חוק השורש והענף</li>
-          </ul>
-        </div>
-        <div class="gate-card">
-          <div class="gate-num">ב׳</div>
-          <div class="gate-title">תהליך הטרנספורמציה</div>
-          <div class="gate-subtitle">"מפת הדרכים לשינוי"</div>
-          <ul class="gate-chapters">
-            <li>המסע אל ההר</li>
-            <li>חוק הפרפר</li>
-            <li>חוק המים</li>
-            <li>חוק הנשימה</li>
-          </ul>
-        </div>
-        <div class="gate-card">
-          <div class="gate-num">ג׳</div>
-          <div class="gate-title">התוצאה והתכלית</div>
-          <div class="gate-subtitle">"ההוויה החדשה"</div>
-          <ul class="gate-chapters">
-            <li>חוק המשיכה</li>
-            <li>חוק הרוח</li>
-            <li>חוק האמת</li>
-            <li>אחריות – הדרך אל החירות</li>
-          </ul>
-        </div>
+  <section class="block band" id="gates" aria-labelledby="gates-h">
+    <div class="wrap wide">
+      <p class="label">מבנה הספר</p>
+      <h2 class="head" id="gates-h">מסע בשלושה שערים</h2>
+      <p class="prose" style="max-width:46rem">הספר הזה אינו אוסף של רעיונות, אלא מפת דרכים. הוא מחולק לשלושה שערים, המוליכים אותנו שלב אחר שלב במסע ההתעוררות.</p>
+      <div class="gates">
+        <article class="gate g1">
+          <div class="pic"><img src="images/gate1.webp" alt="" loading="lazy" onerror="this.remove()"></div>
+          <div class="in"><div class="num" aria-hidden="true">א׳</div><h3>אבחון המצב הקיים</h3><p class="sub">"העולם כפי שהוא"</p>
+          <ul><li>האגו – הכלי שהפך לאדון</li><li>יציאת מצרים הפנימית</li><li>חוק המראות</li><li>חוק השורש והענף</li></ul></div>
+        </article>
+        <article class="gate g2">
+          <div class="pic"><img src="images/gate2.webp" alt="" loading="lazy" onerror="this.remove()"></div>
+          <div class="in"><div class="num" aria-hidden="true">ב׳</div><h3>תהליך הטרנספורמציה</h3><p class="sub">"מפת הדרכים לשינוי"</p>
+          <ul><li>המסע אל ההר</li><li>חוק הפרפר</li><li>חוק המים</li><li>חוק הנשימה</li></ul></div>
+        </article>
+        <article class="gate g3">
+          <div class="pic"><img src="images/gate3.webp" alt="" loading="lazy" onerror="this.remove()"></div>
+          <div class="in"><div class="num" aria-hidden="true">ג׳</div><h3>התוצאה והתכלית</h3><p class="sub">"ההוויה החדשה"</p>
+          <ul><li>חוק המשיכה</li><li>חוק הרוח</li><li>חוק האמת</li><li>אחריות – הדרך אל החירות</li></ul></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- BIG QUOTE -->
-  <div class="quote-banner">
-    <p class="big-quote">"כְּשֶׁמְּשַׁנִּים אֶת הַפָּנִים – מִשְׁתַּנֶּה כָּל הַנּוֹף."</p>
-    <p class="big-quote-src">מתוך הספר</p>
+  <div class="quote">
+    <p>"כְּשֶׁמְּשַׁנִּים אֶת הַפָּנִים – מִשְׁתַּנֶּה כָּל הַנּוֹף."</p>
+    <p class="src">מתוך הספר</p>
   </div>
 
-  <!-- TOC -->
-  <section id="toc">
-    <div class="section">
-      <p class="section-label">תוכן עניינים</p>
-      <h2 class="section-heading">שנים עשר פרקים, מסע אחד</h2>
-      <p class="prose">לחץ על כל פרק לקריאה המלאה.</p>
-      <div class="toc-grid">
-        <a class="toc-item" onclick="openChapter(0)"><span class="toc-num">פרק א׳</span><span class="toc-title">האגו – הכלי שהפך לאדון</span><span class="toc-arrow">←</span></a>
-        <a class="toc-item" onclick="openChapter(1)"><span class="toc-num">פרק ב׳</span><span class="toc-title">יציאת מצרים</span><span class="toc-arrow">←</span></a>
-        <a class="toc-item" onclick="openChapter(2)"><span class="toc-num">פרק ג׳</span><span class="toc-title">חוק המראות</span><span class="toc-arrow">←</span></a>
-        <a class="toc-item" onclick="openChapter(3)"><span class="toc-num">פרק ד׳</span><span class="toc-title">חוק השורש והענף</span><span class="toc-arrow">←</span></a>
-        <a class="toc-item" onclick="openChapter(4)"><span class="toc-num">פרק ה׳</span><span class="toc-title">המסע אל ההר</span><span class="toc-arrow">←</span></a>
-        <a class="toc-item" onclick="openChapter(5)"><span class="toc-num">פרק ו׳</span><span class="toc-title">חוק הפרפר</span><span class="toc-arrow">←</span></a>
-        <a class="toc-item" onclick="openChapter(6)"><span class="toc-num">פרק ז׳</span><span class="toc-title">חוק המים</span><span class="toc-arrow">←</span></a>
-        <a class="toc-item" onclick="openChapter(7)"><span class="toc-num">פרק ח׳</span><span class="toc-title">חוק הנשימה</span><span class="toc-arrow">←</span></a>
-        <a class="toc-item" onclick="openChapter(8)"><span class="toc-num">פרק ט׳</span><span class="toc-title">חוק המשיכה</span><span class="toc-arrow">←</span></a>
-        <a class="toc-item" onclick="openChapter(9)"><span class="toc-num">פרק י׳</span><span class="toc-title">חוק הרוח</span><span class="toc-arrow">←</span></a>
-        <a class="toc-item" onclick="openChapter(10)"><span class="toc-num">פרק י"א</span><span class="toc-title">חוק האמת</span><span class="toc-arrow">←</span></a>
-        <a class="toc-item" onclick="openChapter(11)"><span class="toc-num">פרק י"ב</span><span class="toc-title">אחריות – הדרך אל החירות</span><span class="toc-arrow">←</span></a>
-      </div>
+  <section class="block" id="toc" aria-labelledby="toc-h">
+    <div class="wrap">
+      <p class="label">תוכן עניינים</p>
+      <h2 class="head" id="toc-h">שנים עשר פרקים, מסע אחד</h2>
+      <p class="prose">לחץ על כל פרק לקריאה המלאה. לפרקים המסומנים יש גם הקלטת שמע.</p>
+      <div id="toc-list"></div>
     </div>
   </section>
 
-  <!-- AUDIENCE -->
-  <section class="section-bg">
-    <div class="section">
-      <p class="section-label">למי נכתב הספר?</p>
-      <h2 class="section-heading">לך</h2>
-      <p class="audience-quote">
-        הוא לא נכתב ליודעי סוד או למוארים. הוא נכתב לך – לאדם שמרגיש. שמתבונן. שמוכן לרגע לעצור ולהביט לעומק. זהו ספר לאנשים אמיצים שמוכנים לשאול את עצמם: מי אני באמת? מה מנהל אותי? והאם אפשר, פשוט, לחיות אחרת?
-      </p>
-      <div class="divider">✦</div>
-      <p class="prose" style="text-align:center;">הספר הזה אינו מורה שבא ללמד. הוא אח למסע.</p>
+  <section class="block band" aria-labelledby="aud-h">
+    <div class="wrap">
+      <p class="label">למי נכתב הספר?</p>
+      <h2 class="head" id="aud-h">לך</h2>
+      <p class="audience">הוא לא נכתב ליודעי סוד או למוארים. הוא נכתב לך – לאדם שמרגיש. שמתבונן. שמוכן לרגע לעצור ולהביט לעומק. זהו ספר לאנשים אמיצים שמוכנים לשאול את עצמם: מי אני באמת? מה מנהל אותי? והאם אפשר, פשוט, לחיות אחרת?</p>
+      <div class="divider" aria-hidden="true">✦</div>
+      <p class="prose" style="text-align:center">הספר הזה אינו מורה שבא ללמד. הוא אח למסע.</p>
     </div>
   </section>
 
-  <!-- REGISTER SECTION -->
-  <section>
-    <div class="section">
-      <div class="register-section">
-        <p class="register-title">✦ הישאר מעודכן</p>
-        <p class="register-subtitle">השאר פרטים ואעדכן אותך בחידושים, תוכן נוסף ואירועים</p>
-        <form class="comment-form" action="https://formspree.io/f/xdapwwja" method="POST" onsubmit="handleRegister(event, this)">
+  <section class="block" aria-labelledby="reg-h">
+    <div class="wrap">
+      <div class="register">
+        <h2 id="reg-h">✦ הישאר מעודכן</h2>
+        <p class="sub">השאר פרטים ואעדכן אותך בחידושים, תוכן נוסף ואירועים</p>
+        <form action="https://formspree.io/f/xdapwwja" method="POST" onsubmit="handleRegister(event,this)">
           <input type="hidden" name="סוג" value="הרשמה מהדף הראשי">
-          <div class="form-row">
-            <input type="text" name="שם" placeholder="שם מלא" required>
-            <input type="tel" name="טלפון" placeholder="טלפון">
+          <div class="row">
+            <div class="field"><label for="reg-name">שם מלא</label><input id="reg-name" type="text" name="שם" autocomplete="name" required></div>
+            <div class="field"><label for="reg-phone">טלפון</label><input id="reg-phone" type="tel" name="טלפון" autocomplete="tel"></div>
           </div>
-          <input type="email" name="מייל" placeholder="כתובת מייל" required>
-          <button type="submit" class="comment-submit">הירשם →</button>
-          <div class="comment-success">תודה! קיבלתי את הפרטים שלך 🙏</div>
+          <div class="field"><label for="reg-mail">כתובת מייל</label><input id="reg-mail" type="email" name="מייל" autocomplete="email" required></div>
+          <button type="submit" class="submit">הירשם ←</button>
+          <div class="success" role="status">תודה! קיבלתי את הפרטים שלך 🙏</div>
         </form>
       </div>
     </div>
   </section>
-
-  <footer>
-    <div class="footer-seal">✦</div>
-    <p style="color:var(--gold);font-size:1.1rem;margin-bottom:0.4rem;">חותם האמת</p>
-    <p>מאת יצחק עלפי</p>
-    <p style="margin-top:1rem;color:var(--gold-dim);font-size:0.82rem;">כל הזכויות שמורות</p>
-  </footer>
-
-</div><!-- /view-home -->
-
-<!-- ==================== CHAPTER VIEW ==================== -->
-<div id="view-chapter">
-  <div style="padding-top:70px;">
-    <div style="max-width:720px;margin:0 auto;padding:2rem 2rem 0;">
-      <button class="chapter-back" onclick="showHome()">→ חזרה לספר</button>
-    </div>
-    <div id="chapter-content"></div>
-  </div>
 </div>
+
+<div id="view-chapter">
+  <article class="chapter" id="chapter-content" aria-live="polite"></article>
+</div>
+</main>
+
+<footer>
+  <div class="seal" aria-hidden="true">✦</div>
+  <p class="t">חותם האמת</p>
+  <p>מאת יצחק עלפי</p>
+  <p class="small">כל הזכויות שמורות</p>
+</footer>
 
 <script>
 const chapters = [
@@ -978,93 +844,94 @@ const chapters = [
   }
 ];
 
-function openChapter(idx) {
-  const ch = chapters[idx];
-  const content = document.getElementById('chapter-content');
-  const prev = idx > 0 ? idx - 1 : null;
-  const next = idx < chapters.length - 1 ? idx + 1 : null;
-
-  content.innerHTML = `
-    <div class="chapter-page active">
-      <p class="chapter-num-label">${ch.num} | ${ch.gate}</p>
-      <h1 class="chapter-title-big">${ch.title}</h1>
-      <blockquote class="chapter-epigraph">
-        ${ch.epigraph}
-        ${ch.cite ? `<cite>${ch.cite}</cite>` : ''}
-      </blockquote>
-      ${idx < 7 ? `<div class="chapter-audio"><p>🎧 האזנה לפרק</p><audio controls preload="none" src="audio/chapter${idx + 1}.mp3"></audio></div>` : ''}
-      <div class="chapter-body">${ch.body}</div>
-
-      <div class="chapter-nav">
-        ${next !== null ? `<button class="btn" onclick="openChapter(${next})" style="font-size:0.9rem;">הפרק הבא ←</button>` : '<span></span>'}
-        ${prev !== null ? `<button class="btn" onclick="openChapter(${prev})" style="font-size:0.9rem;">→ הפרק הקודם</button>` : '<span></span>'}
-      </div>
-
-      <!-- COMMENT FORM -->
-      <div class="comment-section">
-        <p class="comment-title">💬 השאר הערה על הפרק</p>
-        <form class="comment-form" action="https://formspree.io/f/xdapwwja" method="POST" onsubmit="handleComment(event, this)">
-          <input type="hidden" name="פרק" value="${ch.num} – ${ch.title}">
-          <div class="form-row">
-            <input type="text" name="שם" placeholder="שם (אופציונלי)">
-            <input type="email" name="מייל" placeholder="מייל (אופציונלי)">
-          </div>
-          <textarea name="הערה" rows="4" placeholder="מה עלה לך בזמן הקריאה? שאלה, תובנה, רגש..." required></textarea>
-          <button type="submit" class="comment-submit">שלח הערה →</button>
-          <div class="comment-success">תודה על ההערה! 🙏 קיבלתי אותה.</div>
-        </form>
-      </div>
-
-    </div>
-  `;
-
-  document.body.classList.add('reading');
-  window.scrollTo(0, 0);
-
-  // Google Analytics – מעקב קריאת פרק
-  if (typeof gtag !== 'undefined') {
-    gtag('event', 'chapter_view', {
-      'event_category': 'קריאה',
-      'event_label': ch.title,
-      'value': idx + 1
-    });
+const gateNames = ["שער ראשון · אבחון המצב הקיים","שער שני · תהליך הטרנספורמציה","שער שלישי · התוצאה והתכלית"];
+(function buildToc(){
+  const host = document.getElementById('toc-list');
+  let html = '';
+  for (let g=0; g<3; g++){
+    html += '<div class="toc-gate"><h3>'+gateNames[g]+'</h3>';
+    for (let i=g*4;i<g*4+4;i++){
+      const ch = chapters[i];
+      html += '<button type="button" class="toc-item" onclick="openChapter('+i+')" aria-label="פתח את '+ch.num+': '+ch.title+(i<7?' (כולל הקלטת שמע)':'')+'">'
+        + '<span class="toc-num">'+ch.num+'</span>'
+        + '<span class="toc-title">'+ch.title+'</span>'
+        + (i<7 ? '<span class="badge">🎧 שמע</span>' : '')
+        + '<span class="toc-arrow" aria-hidden="true">←</span></button>';
+    }
+    html += '</div>';
   }
+  host.innerHTML = html;
+})();
+
+let fontStep = parseInt(localStorage.getItem('hotam-font')||'0',10) || 0;
+function applyFont(){
+  const size = 1.16 + fontStep*0.09;
+  document.documentElement.style.setProperty('--read-size', size.toFixed(2)+'rem');
+}
+function setFont(d){
+  fontStep = Math.max(-2, Math.min(4, fontStep + d));
+  localStorage.setItem('hotam-font', String(fontStep));
+  applyFont();
+}
+applyFont();
+
+window.addEventListener('scroll', function(){
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  document.getElementById('progress').style.width = (max>0 ? (h.scrollTop/max*100) : 0) + '%';
+}, {passive:true});
+
+function openChapter(idx){
+  const ch = chapters[idx];
+  const prev = idx>0 ? idx-1 : null;
+  const next = idx<chapters.length-1 ? idx+1 : null;
+  document.getElementById('chapter-content').innerHTML =
+    '<button type="button" class="back" onclick="showHome(true)">→ חזרה לתוכן העניינים</button>'
+    + '<p class="ch-label">'+ch.num+' · '+ch.gate+'</p>'
+    + '<h1 tabindex="-1" id="ch-title">'+ch.title+'</h1>'
+    + '<blockquote class="epigraph">'+ch.epigraph+(ch.cite?'<cite>'+ch.cite+'</cite>':'')+'</blockquote>'
+    + (idx<7 ? '<div class="audio-card"><p class="t">🎧 האזנה לפרק</p><audio controls preload="none" src="audio/chapter'+(idx+1)+'.mp3" aria-label="האזנה ל'+ch.num+': '+ch.title+'"></audio></div>' : '')
+    + '<div class="body-text">'+ch.body+'</div>'
+    + '<div class="endmark" aria-hidden="true">✦</div>'
+    + '<nav class="ch-nav" aria-label="מעבר בין פרקים">'
+    + (next!==null ? '<button type="button" class="next" onclick="openChapter('+next+')"><span class="dir">הפרק הבא ←</span><span class="ttl">'+chapters[next].num+' · '+chapters[next].title+'</span></button>' : '<span></span>')
+    + (prev!==null ? '<button type="button" onclick="openChapter('+prev+')"><span class="dir">→ הפרק הקודם</span><span class="ttl">'+chapters[prev].num+' · '+chapters[prev].title+'</span></button>' : '<span></span>')
+    + '</nav>'
+    + '<div class="comment"><h2>💬 השאר הערה על הפרק</h2>'
+    + '<form action="https://formspree.io/f/xdapwwja" method="POST" onsubmit="handleComment(event,this)">'
+    + '<input type="hidden" name="פרק" value="'+ch.num+' – '+ch.title+'">'
+    + '<div class="row">'
+    + '<div class="field"><label for="c-name">שם (אופציונלי)</label><input id="c-name" type="text" name="שם" autocomplete="name"></div>'
+    + '<div class="field"><label for="c-mail">מייל (אופציונלי)</label><input id="c-mail" type="email" name="מייל" autocomplete="email"></div>'
+    + '</div>'
+    + '<div class="field"><label for="c-text">ההערה שלך</label><textarea id="c-text" name="הערה" rows="4" placeholder="מה עלה לך בזמן הקריאה? שאלה, תובנה, רגש..." required></textarea></div>'
+    + '<button type="submit" class="submit">שלח הערה ←</button>'
+    + '<div class="success" role="status">תודה על ההערה! 🙏 קיבלתי אותה.</div>'
+    + '</form></div>';
+  document.body.classList.add('reading');
+  window.scrollTo(0,0);
+  document.title = ch.num+' · '+ch.title+' | חותם האמת';
+  const t = document.getElementById('ch-title'); if(t) t.focus({preventScroll:true});
+  if (typeof gtag !== 'undefined') gtag('event','chapter_view',{event_category:'קריאה',event_label:ch.title,value:idx+1});
 }
 
-function handleComment(e, form) {
-  e.preventDefault();
-  fetch(form.action, {
-    method: 'POST',
-    body: new FormData(form),
-    headers: { 'Accept': 'application/json' }
-  }).then(r => {
-    if (r.ok) {
-      form.reset();
-      form.querySelector('.comment-success').style.display = 'block';
-    }
-  });
-}
-
-function handleRegister(e, form) {
-  e.preventDefault();
-  fetch(form.action, {
-    method: 'POST',
-    body: new FormData(form),
-    headers: { 'Accept': 'application/json' }
-  }).then(r => {
-    if (r.ok) {
-      form.reset();
-      form.querySelector('.comment-success').style.display = 'block';
-      if (typeof gtag !== 'undefined') {
-        gtag('event', 'registration', { 'event_category': 'הרשמה' });
-      }
-    }
-  });
-}
-
-function showHome() {
+function showHome(toToc){
   document.body.classList.remove('reading');
-  window.scrollTo(0, 0);
+  document.title = 'חותם האמת | יצחק עלפי';
+  if (toToc){ const el=document.getElementById('toc'); if(el){ el.scrollIntoView(); return; } }
+  window.scrollTo(0,0);
+}
+
+function handleComment(e,form){
+  e.preventDefault();
+  fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+    .then(r=>{ if(r.ok){ form.reset(); form.querySelector('.success').style.display='block'; } });
+}
+function handleRegister(e,form){
+  e.preventDefault();
+  fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+    .then(r=>{ if(r.ok){ form.reset(); form.querySelector('.success').style.display='block';
+      if(typeof gtag!=='undefined') gtag('event','registration',{event_category:'הרשמה'}); } });
 }
 </script>
 </body>
